@@ -271,7 +271,8 @@ jobs:
         id: sandbox
         run: |
           set -euo pipefail
-          name="review-${PR_NUMBER}-${HEAD_SHA:0:7}"
+          # OpenShell rejects sandbox names longer than 19 characters.
+          name="review-${PR_NUMBER}"
           mounts=$(jq -cn --arg src "$SRC_DIR" \
             '{podman: {mounts: [{type: "bind", source: $src, target: "/sandbox/src", read_only: true}]}}')
           openshell sandbox create --name "$name" --from "$SANDBOX_IMAGE" \
